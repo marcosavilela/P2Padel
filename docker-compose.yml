@@ -1,24 +1,45 @@
-version: '3.9'
+version: '3.8'
 
 services:
-
-  postgres:
-    image: postgres:16
-
-    container_name: p2padel-db
-
-    restart: always
-
+  db:
+    image: postgres:16-alpine
+    container_name: p2padel_db
     environment:
-      POSTGRES_DB: p2padel
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-
+      POSTGRES_DB: p2padel
     ports:
       - "5432:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - p2padel_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: p2padel_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=p2padel;Username=postgres;Password=postgres"
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - p2padel_network
+    volumes:
+      - .:/app
 
 volumes:
   postgres_data:
+
+networks:
+  p2padel_network:
+    driver: bridge

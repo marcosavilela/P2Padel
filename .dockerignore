@@ -1,0 +1,12 @@
+**/.git
+**/.gitignore
+**/node_modules
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/dist
+**/build
+**/.DS_Store
+**/Thumbs.db
+**.md
