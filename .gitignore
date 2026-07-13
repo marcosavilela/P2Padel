@@ -1,0 +1,51 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C# / .NET
+bin/
+obj/
+*.csproj.user
+*.suo
+*.sln.docstates
+.vs/
+.vscode/
+
+# Entity Framework
+Migrations/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Log files
+logs/
+*.log
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet
+.nuget/
+*.nupkg
+*.snupkg
+
+# Docker
+.dockerignore
+Dockerfile
